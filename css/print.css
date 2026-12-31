@@ -1,0 +1,80 @@
+/* ==========================================================================
+   GeStock Pro — Styles d'impression (Facture A4, Ticket 80mm, Relevé, Reçu)
+   ========================================================================== */
+
+#print-area {
+  display: none;
+}
+
+/* Suppression stricte des en-têtes et pieds de page navigateur (URL GitHub, date, pagination auto) */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body, html {
+    background: #fff !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .app-shell,
+  .modal-backdrop,
+  .toast-container,
+  .prod-picker-menu {
+    display: none !important;
+  }
+
+  #print-area {
+    display: block !important;
+    width: 100%;
+    color: #000;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .print-doc {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 12mm 14mm;
+    box-sizing: border-box;
+  }
+
+  .print-ticket {
+    max-width: 80mm;
+    margin: 0 auto;
+    padding: 4mm;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 11px;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+  }
+
+  .print-table th, .print-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+  }
+
+  .print-table th {
+    background: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-break {
+    page-break-inside: avoid;
+  }
+}
